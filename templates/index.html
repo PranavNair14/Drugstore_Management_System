@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Drugstore Management</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  </head>
+
+  <body>
+    <h1>Customer List</h1>
+
+    <!-- Navigation Bar -->
+    <div style="text-align:center; margin-bottom:20px;">
+      <a href="/">🏠 Home</a> |
+      <a href="/orders_detailed">📦 Orders</a> |
+      <a href="/stock_summary">📊 Stock Summary</a> |
+      <a href="/expensive_products">💰 Expensive Products</a>
+    </div>
+    <hr>
+
+    {% with messages = get_flashed_messages() %}
+      {% if messages %}
+        <ul>
+          {% for msg in messages %}
+            <li>{{ msg }}</li>
+          {% endfor %}
+        </ul>
+      {% endif %}
+    {% endwith %}
+
+    <!-- Add Customer Form -->
+    <form method="POST" action="/add_customer">
+      <input name="uid" placeholder="UID" required>
+      <input name="fname" placeholder="First Name" required>
+      <input name="lname" placeholder="Last Name" required>
+      <input name="email" placeholder="Email" required>
+      <input name="address" placeholder="Address" required>
+      <input name="phno" placeholder="Phone" required>
+      <button type="submit">Add Customer</button>
+    </form>
+
+    <hr>
+
+    <!-- Display Table -->
+    <table>
+      <tr>
+        <th>UID</th><th>First Name</th><th>Last Name</th>
+        <th>Email</th><th>Address</th><th>Phone</th><th>Actions</th>
+      </tr>
+
+      {% for c in customers %}
+        <tr>
+          <form method="POST" action="/update_customer/{{ c[0] }}">
+            <td>{{ c[0] }}</td>
+            <td><input name="fname" value="{{ c[1] }}"></td>
+            <td><input name="lname" value="{{ c[2] }}"></td>
+            <td><input name="email" value="{{ c[3] }}"></td>
+            <td><input name="address" value="{{ c[4] }}"></td>
+            <td><input name="phno" value="{{ c[5] }}"></td>
+            <td>
+              <button type="submit">Update</button>
+          </form>
+          <form method="POST" action="/delete_customer/{{ c[0] }}" style="display:inline;">
+              <button type="submit" onclick="return confirm('Delete this record?');">Delete</button>
+          </form>
+            </td>
+        </tr>
+      {% endfor %}
+    </table>
+  </body>
+</html>

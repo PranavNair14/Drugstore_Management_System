@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Stock Summary</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  </head>
+
+  <body>
+    <h2>Aggregate Query – Total Stock per Seller</h2>
+
+    <!-- Navigation Bar -->
+    <div style="text-align:center; margin-bottom:20px;">
+      <a href="/">🏠 Home</a> |
+      <a href="/orders_detailed">📦 Orders</a> |
+      <a href="/stock_summary">📊 Stock Summary</a> |
+      <a href="/expensive_products">💰 Expensive Products</a>
+    </div>
+    <hr>
+
+    <table>
+      <tr>
+        <th>Seller</th><th>Total Stock</th>
+      </tr>
+      {% for row in stock %}
+      <tr>
+        <td>{{ row[0] }}</td>
+        <td>{{ row[1] }}</td>
+      </tr>
+      {% endfor %}
+    </table>
+  </body>
+</html>
